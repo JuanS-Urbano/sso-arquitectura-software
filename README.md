@@ -2,7 +2,7 @@
 
 Sistema distribuido de **subastas en línea** construido para el curso de Arquitectura de Software (Pontificia Universidad Javeriana, 2026). Integra servicios en **Java/Spring Boot** y **C#/.NET** que se comunican por **REST** y por **mensajería asíncrona con RabbitMQ**, detrás de un **balanceador NGINX con HTTPS**.
 
-> Este repositorio documenta la arquitectura. El código de cada servicio vive en repositorios privados de la organización del equipo.
+> Este repositorio documenta la arquitectura. El código de cada servicio está en la organización [Proyecto-Entrega-Arquitectura-Dockers](https://github.com/Proyecto-Entrega-Arquitectura-Dockers).
 
 ## Diagrama
 
@@ -35,14 +35,14 @@ flowchart LR
 
 | Servicio | Tecnología | Responsabilidad |
 |---|---|---|
-| **Angular SPA** | Angular · TypeScript | Solo presentación: catálogo, subastas, carrito, compras y administración. |
-| **NGINX** | NGINX | Terminación TLS, balanceo `least_conn` entre las 3 instancias de SSO con reintento ante fallos (`proxy_next_upstream`) y restricción por IP de la API de pagos. |
-| **Autenticador** | Java 21 · Spring Boot | Inicio de sesión de clientes y administradores. |
-| **SSO** | Java · Spring Boot · JPA · AMQP · Mail | Núcleo del negocio: catálogo, subastas y ofertas, carrito, compras, suscripciones y notificaciones. Orquesta el flujo de compra. |
-| **OFAC** | Java · Spring Boot | Valida que el comprador no esté en una lista restringida antes de continuar la compra. |
-| **YoPago** | C# · ASP.NET Core · SQLite | Pasarela de pagos simulada: solicitudes de pago, pendientes y confirmación. |
-| **SEN** | Java · Spring Boot · RabbitMQ | Genera despachos a partir de las compras aprobadas. |
-| **SIN** | Java · Spring Boot · RabbitMQ | Descuenta inventario de forma atómica (todo o nada) por compra. |
+| [**Angular SPA**](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/angular-spa) | Angular · TypeScript | Solo presentación: catálogo, subastas, carrito, compras y administración. |
+| [**NGINX**](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/infra) | NGINX | Terminación TLS, balanceo `least_conn` entre las 3 instancias de SSO con reintento ante fallos (`proxy_next_upstream`) y restricción por IP de la API de pagos. |
+| [**Autenticador**](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/autenticador) | Java 21 · Spring Boot | Inicio de sesión de clientes y administradores. |
+| [**SSO**](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/sso) | Java · Spring Boot · JPA · AMQP · Mail | Núcleo del negocio: catálogo, subastas y ofertas, carrito, compras, suscripciones y notificaciones. Orquesta el flujo de compra. |
+| [**OFAC**](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/ofac) | Java · Spring Boot | Valida que el comprador no esté en una lista restringida antes de continuar la compra. |
+| **YoPago** ([API](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/yopago-backend2) · [front](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/yopago-frontend)) | C# · ASP.NET Core · SQLite | Pasarela de pagos simulada: solicitudes de pago, pendientes y confirmación. |
+| [**SEN**](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/sen) | Java · Spring Boot · RabbitMQ | Genera despachos a partir de las compras aprobadas. |
+| [**SIN**](https://github.com/Proyecto-Entrega-Arquitectura-Dockers/sin) | Java · Spring Boot · RabbitMQ | Descuenta inventario de forma atómica (todo o nada) por compra. |
 
 ## Flujo de una compra
 
